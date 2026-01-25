@@ -57,6 +57,13 @@ Mutable string builder object.
 
 * Has method-like calls: `sb.append(x)`, `sb.str()`, `sb.clear()`, `sb.len()`
 
+### `range`
+
+Lazy range object produced by the `..` / `..=` operators or by `range(...)`.
+
+* Iterable with `for x in range { ... }`
+* Does not allocate a list
+
 ## Truthiness Rules
 
 Used by `if` and `while`, and by `!`, `&&`, `||`:
