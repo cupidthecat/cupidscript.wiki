@@ -63,6 +63,49 @@ Thrown values can be any type - commonly strings or maps with error details:
 throw {"msg": "file not found", "code": 404, "path": p};
 ```
 
+## Error Objects
+
+For standardized error handling, use the `error()` helper to create error objects:
+
+* `error(msg)` - Creates a map with `{msg, stack}` fields
+* `error(msg, code)` - Creates a map with `{msg, code, stack}` fields
+* `is_error(value)` - Checks if value is an error object (has `msg` and `stack` fields)
+
+The `stack` field contains a list of stack frame strings captured at the time of error creation.
+
+Example:
+
+```c
+fn divide(a, b) {
+  if (b == 0) {
+    throw error("Division by zero", "DIV_ZERO");
+  }
+  return a / b;
+}
+
+try {
+  let result = divide(10, 0);
+} catch (e) {
+  if (is_error(e)) {
+    print("Error:", e.msg);
+    print("Code:", e.code);
+    print("Stack trace:");
+    for frame in e.stack {
+      print("  ", frame);
+    }
+  } else {
+    print("Caught:", e);
+  }
+}
+```
+
+Benefits of error objects:
+
+* Consistent structure across all errors
+* Automatic stack trace capture
+* Optional error codes for categorization
+* Easy to check with `is_error()`
+
 ## Stack Traces
 
 Your VM maintains a call frame stack for:
