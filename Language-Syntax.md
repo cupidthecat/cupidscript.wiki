@@ -77,12 +77,26 @@ Escape handling (in runtime unescape):
 ["a", "b", "c"]
 ```
 
+Trailing commas are allowed:
+
+```c
+[1, 2, 3,]
+[]
+```
+
 ### Map Literals
 
 ```c
 {}
 {"name": "Frank", "age": 30}
 {"key": value_expr}
+```
+
+Trailing commas are allowed:
+
+```c
+{"a": 1, "b": 2,}
+{}
 ```
 
 Keys must be string expressions (can be any expression that evaluates to a string).
@@ -124,7 +138,7 @@ Range:
 ## Precedence (high to low)
 
 1. Primary: literals, identifiers, parenthesized `(expr)`, list literals `[...]`, map literals `{...}`
-2. Postfix: calls `f(...)`, indexing `a[b]`, field access `a.b`
+2. Postfix: calls `f(...)`, indexing `a[b]`, field access `a.b` (field access works after any expression, e.g. `(expr).field`)
 3. Unary: `!expr`, `-expr`
 4. Multiplicative: `* / %`
 5. Additive: `+ -`
@@ -134,3 +148,39 @@ Range:
 9. AND: `&&`
 10. OR: `||`
 11. Ternary: `cond ? then : else`
+
+## `switch` Statement
+
+CupidScript supports `switch` as a statement:
+
+```c
+switch (x) {
+  case 1 { print("one"); }
+  case 2 { print("two"); }
+  default { print("other"); }
+}
+```
+
+Notes:
+
+* Cases are compared using the same equality rules as `==` for basic types.
+* Non-fallthrough: only the first matching case runs.
+
+## `try` / `catch` / `finally` Statements
+
+Syntax:
+
+```c
+try {
+  // body
+} catch (e) {
+  // handler
+} finally {
+  // cleanup
+}
+```
+
+Notes:
+
+* `catch` is required; `finally` is optional.
+* `finally` executes after the `try`/`catch` regardless of `return` or `throw`.
