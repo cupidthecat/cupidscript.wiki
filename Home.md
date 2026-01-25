@@ -5,8 +5,8 @@ CupidScript is a small embeddable scripting language with:
 * A C lexer + recursive-descent parser
 * A tree-walking VM (interpreter)
 * Closures (function literals capture their environment)
-* Basic built-in types: `nil`, `bool`, `int`, `string`, `list`, `map`, `strbuf`
-* A practical standard library for scripts (printing, strings, collections, paths, time)
+* Basic built-in types: `nil`, `bool`, `int`, `float`, `string`, `list`, `map`, `strbuf`
+* A practical standard library for scripts (printing, strings, collections, paths, math, time)
 
 ## Quick Example
 
@@ -29,10 +29,11 @@ print("sum:", add(xs[0], xs[1]));
 
 ### Expressions
 
-* Literals: `123`, `0xFF`, `1_000`, `"hello"`, `true`, `false`, `nil`, `[1, 2, 3]`, `{"key": "value"}`
+* Literals: `123`, `0xFF`, `1_000`, `3.14`, `1.5e-3`, `"hello"`, `true`, `false`, `nil`, `[1, 2, 3]`, `{"key": "value"}`
 * Arithmetic: `+ - * / %`
 * Comparisons: `< <= > >= == !=`
 * Boolean: `&& || !`
+* Range: `start..end` (exclusive), `start..=end` (inclusive)
 * Ternary: `cond ? then_val : else_val`
 * Calls: `f(a, b)`
 * Indexing: `xs[0]`, `m["key"]`
@@ -47,7 +48,8 @@ print("sum:", add(xs[0], xs[1]));
 * `xs[i] = expr;` (setindex)
 * `if (cond) { ... } else { ... }`
 * `while (cond) { ... }`
-* `for name in iterable { ... }`
+* `for name in iterable { ... }` (for-in loops)
+* `for (init; cond; incr) { ... }` (C-style for loops)
 * `break;` / `continue;`
 * `throw expr;`
 * `try { ... } catch (e) { ... }`
@@ -66,4 +68,5 @@ print("sum:", add(xs[0], xs[1]));
 * [Standard Library](Standard-Library)
 * [Modules (load/require) & Paths](Modules-and-Paths)
 * [Errors & Stack Traces](Errors-and-Debugging)
+* [Host Safety Controls](Host-Safety-Controls)
 * [Implementation Notes (Lexer/Parser/VM)](Implementation-Notes)
