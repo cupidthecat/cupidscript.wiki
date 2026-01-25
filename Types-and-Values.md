@@ -21,6 +21,15 @@ Represents "no value".
 
 Signed integer (implemented as 64-bit in the VM: `int64_t`).
 
+### `float`
+
+Floating-point number (implemented as 64-bit double: `double`).
+
+* Float literals: `3.14`, `2.5`, `1.0e-3`
+* Arithmetic with mixed int/float returns float
+* Division `/` always returns float for precision
+* Comparisons work between int and float
+
 ### `string`
 
 Heap-allocated refcounted string (`cs_string`).
@@ -71,7 +80,7 @@ That means `0` is truthy (because it's an `int`, not `nil`/`bool`).
 
 `< <= > >=` only work when:
 
-* both operands are `int`, or
+* both operands are `int` or `float` (can be mixed), or
 * both operands are `string`
 
-Otherwise runtime error: comparisons require both ints or both strings.
+Otherwise runtime error: comparisons require both numbers or both strings.
