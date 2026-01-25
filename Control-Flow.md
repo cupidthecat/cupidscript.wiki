@@ -65,11 +65,81 @@ for x in xs {
   print(x);
 }
 
+// Using range() for numeric iteration
+for i in range(10) {
+  print(i); // 0 through 9
+}
+
+for i in range(2, 8, 2) {
+  print(i); // 2, 4, 6
+}
+
 let m = {"a": 1, "b": 2};
 for pair in items(m) {
   print(pair[0], "=", pair[1]);
 }
 ```
+
+## C-Style `for` Loops
+
+Syntax:
+
+```c
+for (init; condition; increment) {
+  // body
+}
+```
+
+All three parts are optional. This enables traditional C-style loops:
+
+```c
+// Basic counter loop
+for (i = 0; i < 10; i = i + 1) {
+  print(i);
+}
+
+// Multiple initializations (using comma isn't supported, use separate statements)
+let i = 0;
+let j = 10;
+for (; i < j; i = i + 1) {
+  print(i, j);
+  j = j - 1;
+}
+
+// Infinite loop
+for (;;) {
+  if (some_condition()) {
+    break;
+  }
+}
+```
+
+## Range Operator
+
+Syntax:
+
+* `start..end` - Exclusive range (up to but not including end)
+* `start..=end` - Inclusive range (up to and including end)
+
+Creates a list of integers from `start` to `end`:
+
+```c
+let nums = 0..5;      // [0, 1, 2, 3, 4]
+let incl = 0..=5;     // [0, 1, 2, 3, 4, 5]
+let down = 10..5;     // [10, 9, 8, 7, 6]
+let down_incl = 10..=5; // [10, 9, 8, 7, 6, 5]
+
+// Use with for-in loops
+for i in 0..10 {
+  print(i); // 0 through 9
+}
+
+for i in 1..=100 {
+  print(i); // 1 through 100
+}
+```
+
+The range operator works in both directions (ascending and descending) automatically.
 
 ## `return`
 
@@ -87,7 +157,7 @@ Return can appear inside any block; it returns from the current function call.
 * `break;` exits the innermost loop
 * `continue;` skips to the next iteration
 
-Valid in `while` and `for...in` loops.
+Valid in `while`, `for...in`, and C-style `for` loops.
 
 Example:
 
