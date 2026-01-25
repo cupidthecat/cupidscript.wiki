@@ -16,15 +16,15 @@ The lexer skips:
 
 Recognizes:
 
-* integers (decimal)
-* identifiers / keywords
+* integers (decimal with underscores, or hex `0xFF` with underscores)
+* identifiers / keywords: `let`, `fn`, `if`, `else`, `while`, `for`, `in`, `return`, `break`, `continue`, `throw`, `try`, `catch`, `true`, `false`, `nil`
 * strings (double-quoted, allows escapes)
 * operators/punctuation:
 
-  * `()[]{} , ; .`
+  * `()[]{} , ; . : ?`
   * `+ - * / %`
   * `! !=`
-  * `= ==`
+  * `= == += -= *= /=`
   * `< <=`
   * `> >=`
   * `&&`
@@ -43,16 +43,22 @@ Statements:
 * `N_BLOCK`
 * `N_LET`, `N_ASSIGN`, `N_SETINDEX`
 * `N_IF`, `N_WHILE`, `N_RETURN`
+* `N_FORIN` (for-in loops)
+* `N_BREAK`, `N_CONTINUE`
+* `N_THROW`, `N_TRY` (exception handling)
 * `N_EXPR_STMT`
 * `N_FNDEF`
 
 Expressions:
 
 * `N_BINOP`, `N_UNOP`
+* `N_TERNARY` (ternary operator `? :`)
 * `N_CALL`
 * `N_INDEX`
 * `N_GETFIELD`
 * `N_FUNCLIT`
+* `N_LISTLIT` (list literals `[...]`)
+* `N_MAPLIT` (map literals `{...}`)
 * `N_IDENT`
 * `N_LIT_INT`, `N_LIT_STR`, `N_LIT_BOOL`, `N_LIT_NIL`
 
@@ -61,12 +67,14 @@ Expressions:
 Assignments are statements only:
 
 * `name = expr;`
+* `name += expr;` (also `-=`, `*=`, `/=`)
 * `target[index] = expr;`
 
 Parser uses a lookahead approach:
 
-* if a statement starts with `IDENT`, it tries parsing an lvalue and checks for `=`.
+* if a statement starts with `IDENT`, it tries parsing an lvalue and checks for assignment operators.
 * It rewinds lexer state and then parses properly.
+* Compound assignments (`+=` etc.) are desugared to `name = name + expr` during parsing.
 
 ### Semicolons
 
