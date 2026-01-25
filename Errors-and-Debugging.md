@@ -40,6 +40,28 @@ Common runtime errors:
 * wrong argument count
 * indexing expects list[int] or map[string]
 * field access expects map
+* uncaught exception (from `throw`)
+
+## Exception Handling
+
+CupidScript supports exception handling via `throw` and `try/catch`:
+
+```c
+try {
+  if (x < 0) {
+    throw "Invalid input: negative number";
+  }
+  process(x);
+} catch (e) {
+  print("Error caught:", e);
+}
+```
+
+Thrown values can be any type - commonly strings or maps with error details:
+
+```c
+throw {"msg": "file not found", "code": 404, "path": p};
+```
 
 ## Stack Traces
 
