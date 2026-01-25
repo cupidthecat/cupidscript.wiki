@@ -31,6 +31,30 @@ require("util.cs"); // no-op, returns true
 
 Internally, it stores resolved paths in a require-list and checks future calls.
 
+## `require_optional(path)`
+
+Like `require()`, but returns `nil` if the file doesn't exist instead of throwing an error.
+
+```c
+// Try to load optional configuration
+let config = require_optional("config.cs");
+if (config == nil) {
+  print("No config file found, using defaults");
+  config = default_config();
+}
+```
+
+Useful for:
+
+* Optional plugins or extensions
+* Configuration files that may not exist
+* Conditional feature loading based on file presence
+
+Returns:
+
+* `true` if file was loaded successfully
+* `nil` if file doesn't exist
+
 ## Path Helpers
 
 Use:
