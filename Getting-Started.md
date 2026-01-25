@@ -61,6 +61,20 @@ while (i < 5) {
 }
 ```
 
+### For-in loops
+
+```c
+let xs = [1, 2, 3];
+for x in xs {
+  print("x =", x);
+}
+
+let m = {"a": 10, "b": 20};
+for k in keys(m) {
+  print(k, "=", m[k]);
+}
+```
+
 ### Functions + closures
 
 ```c
