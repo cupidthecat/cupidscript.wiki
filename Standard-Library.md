@@ -28,11 +28,12 @@ Returns environment variable value or `nil` if missing.
 
 Runs a file. Returns `true` on success, `nil`/error on failure.
 
-### `require(path: string) -> bool`
+### `require(path: string) -> value`
 
 Runs a file once per resolved path.
 
-* Subsequent calls with the same resolved path return `true` without re-running.
+* Subsequent calls with the same resolved path return the cached exports without re-running.
+* Returns the module's exports (the last evaluated expression or explicit exports)
 
 ## Constructors
 
@@ -60,6 +61,18 @@ Works for:
 
 ### `pop(list) -> value | nil`
 
+### `insert(list, index: int, value)`
+
+Inserts `value` at position `index`, shifting existing elements.
+
+### `remove(list, index: int) -> value | nil`
+
+Removes and returns the element at `index`.
+
+### `slice(list, start: int, length: int) -> list`
+
+Returns a new list containing `length` elements starting at `start`.
+
 ## Map Ops
 
 ### `mget(map, key: string) -> value | nil`
@@ -68,7 +81,19 @@ Works for:
 
 ### `mhas(map, key: string) -> bool`
 
+### `mdel(map, key: string)`
+
+Deletes a key from the map.
+
 ### `keys(map) -> list[string]`
+
+### `values(map) -> list[value]`
+
+Returns a list of all values in the map.
+
+### `items(map) -> list[list]`
+
+Returns a list of `[key, value]` pairs.
 
 ## String Ops
 
@@ -87,6 +112,14 @@ Replaces all occurrences of `old` with `rep`.
 Splits on a string separator.
 
 * If `sep` is empty, returns `[s]`.
+
+### `substr(s: string, start: int, length: int) -> string`
+
+Returns substring starting at `start` with `length` characters.
+
+### `join(list, separator: string) -> string`
+
+Joins list elements into a string with the given separator.
 
 ## Path Ops
 
@@ -144,3 +177,24 @@ Sleeps that many milliseconds:
 
 * POSIX: `nanosleep`
 * Windows: currently errors ("not supported in stdlib")
+
+## Conversion
+
+### `to_int(value) -> int | nil`
+
+Converts a value to integer:
+
+* `int` → returns as-is
+* `bool` → `0` or `1`
+* `string` → parses decimal integer, returns `nil` if invalid
+* Otherwise → `nil`
+
+### `to_str(value) -> string`
+
+Converts any value to its string representation.
+
+## Memory Management
+
+### `gc() -> int`
+
+Manually triggers garbage collection cycle detection. Returns the number of cycles collected.
