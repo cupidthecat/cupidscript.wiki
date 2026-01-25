@@ -34,6 +34,10 @@ See `Standard-Library.md` for:
 * `str_find`
 * `str_replace`
 * `str_split`
+* `substr`
+* `join`
+* `to_str`
+* `to_int`
 
 ## strbuf (string builder)
 
