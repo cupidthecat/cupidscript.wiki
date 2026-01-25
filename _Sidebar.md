@@ -15,6 +15,7 @@
 * [Modules (load/require) & Paths](Modules-and-Paths)
 * [Errors & Stack Traces](Errors-and-Debugging)
 * [Host Safety Controls](Host-Safety-Controls)
+* [Tests](Tests)
 
 ### Advanced
 
