@@ -44,7 +44,7 @@ Common runtime errors:
 
 ## Exception Handling
 
-CupidScript supports exception handling via `throw` and `try/catch`:
+CupidScript supports exception handling via `throw`, `try/catch`, and optional `finally`:
 
 ```c
 try {
@@ -54,6 +54,9 @@ try {
   process(x);
 } catch (e) {
   print("Error caught:", e);
+} finally {
+  // cleanup that should always run
+  print("cleanup");
 }
 ```
 
@@ -70,6 +73,9 @@ For standardized error handling, use the `error()` helper to create error object
 * `error(msg)` - Creates a map with `{msg, stack}` fields
 * `error(msg, code)` - Creates a map with `{msg, code, stack}` fields
 * `is_error(value)` - Checks if value is an error object (has `msg` and `stack` fields)
+* `format_error(err)` - Formats an error object into a readable string
+
+There is also a global `ERR` map containing common string error codes you can use with `error(msg, code)`.
 
 The `stack` field contains a list of stack frame strings captured at the time of error creation.
 
@@ -96,6 +102,9 @@ try {
   } else {
     print("Caught:", e);
   }
+} finally {
+  // release resources or reset state
+  print("cleanup done");
 }
 ```
 
