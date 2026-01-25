@@ -98,6 +98,16 @@ for (i = 0; i < 10; i = i + 1) {
   print(i);
 }
 
+// `let` is allowed in the init clause
+for (let i = 0; i < 3; i += 1) {
+  print(i);
+}
+
+// Compound assignments are supported in the header
+for (let j = 5; j > 0; j -= 1) {
+  print(j);
+}
+
 // Multiple initializations (using comma isn't supported, use separate statements)
 let i = 0;
 let j = 10;
@@ -121,7 +131,7 @@ Syntax:
 * `start..end` - Exclusive range (up to but not including end)
 * `start..=end` - Inclusive range (up to and including end)
 
-Creates a list of integers from `start` to `end`:
+Creates a lazy range from `start` to `end`:
 
 ```c
 let nums = 0..5;      // [0, 1, 2, 3, 4]
@@ -139,7 +149,7 @@ for i in 1..=100 {
 }
 ```
 
-The range operator works in both directions (ascending and descending) automatically.
+The range operator returns a lazy range object and works in both directions (ascending and descending) automatically.
 
 ## `return`
 
@@ -154,7 +164,7 @@ Return can appear inside any block; it returns from the current function call.
 
 ## `break` / `continue`
 
-* `break;` exits the innermost loop
+* `break;` exits the innermost loop or `switch`
 * `continue;` skips to the next iteration
 
 Valid in `while`, `for...in`, and C-style `for` loops.
@@ -169,6 +179,46 @@ while (true) {
   print(x);
 }
 ```
+
+## `switch`
+
+Syntax:
+
+```c
+switch (expr) {
+  case 1 { print("one"); }
+  case 2 { print("two"); }
+  default { print("other"); }
+}
+```
+
+Rules:
+
+* `switch` evaluates `expr` once, then compares against each `case` value in order.
+* Supported matching is easiest/most common with `int`, `string`, `bool`, and `nil`.
+* **Non-fallthrough:** once a case matches, its block runs and the `switch` is finished.
+* `default` (optional) runs if no case matches.
+
+## `try` / `catch` / `finally`
+
+Syntax:
+
+```c
+try {
+  // work
+} catch (e) {
+  // error handling
+} finally {
+  // cleanup (always runs)
+}
+```
+
+Notes:
+
+* `catch` is required; `finally` is optional.
+* The `finally` block runs on normal completion, `return`, `break`/`continue`, or `throw`.
+* If `finally` itself returns or throws, it overrides the prior control flow.
+* `break;` inside a `switch` exits the switch (not an enclosing loop).
 
 ## Ternary Expression
 
