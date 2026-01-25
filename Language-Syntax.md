@@ -37,6 +37,22 @@ Decimal and hexadecimal integers with optional underscores:
 * Hexadecimal: `0x` or `0X` followed by hex digits (`0-9`, `a-f`, `A-F`)
 * Underscores `_` can appear anywhere in the number (ignored)
 
+### Floats
+
+Floating-point literals with decimal point:
+
+```c
+3.14
+2.5
+0.001
+1.5e-3
+2.0E+10
+```
+
+* Must contain a decimal point: `.`
+* Optional exponent: `e` or `E` followed by optional `+`/`-` and digits
+* Scientific notation: `1.5e-3` equals `0.0015`
+
 ### Strings
 
 Double-quoted strings:
@@ -100,6 +116,11 @@ Boolean:
 
 * `&& ||`
 
+Range:
+
+* `..` (exclusive range, e.g., `0..5` → `[0,1,2,3,4]`)
+* `..=` (inclusive range, e.g., `0..=5` → `[0,1,2,3,4,5]`)
+
 ## Precedence (high to low)
 
 1. Primary: literals, identifiers, parenthesized `(expr)`, list literals `[...]`, map literals `{...}`
@@ -107,8 +128,9 @@ Boolean:
 3. Unary: `!expr`, `-expr`
 4. Multiplicative: `* / %`
 5. Additive: `+ -`
-6. Comparison: `< <= > >=`
-7. Equality: `== !=`
-8. AND: `&&`
-9. OR: `||`
-10. Ternary: `cond ? then : else`
+6. Range: `start..end`, `start..=end`
+7. Comparison: `< <= > >=`
+8. Equality: `== !=`
+9. AND: `&&`
+10. OR: `||`
+11. Ternary: `cond ? then : else`
