@@ -25,14 +25,15 @@ print("sum:", add(xs[0], xs[1]));
 
 ### Keywords
 
-`let`, `fn`, `if`, `else`, `while`, `return`, `true`, `false`, `nil`
+`let`, `fn`, `if`, `else`, `while`, `for`, `in`, `break`, `continue`, `return`, `throw`, `try`, `catch`, `true`, `false`, `nil`
 
 ### Expressions
 
-* Literals: `123`, `"hello"`, `true`, `false`, `nil`
+* Literals: `123`, `0xFF`, `1_000`, `"hello"`, `true`, `false`, `nil`, `[1, 2, 3]`, `{"key": "value"}`
 * Arithmetic: `+ - * / %`
 * Comparisons: `< <= > >= == !=`
 * Boolean: `&& || !`
+* Ternary: `cond ? then_val : else_val`
 * Calls: `f(a, b)`
 * Indexing: `xs[0]`, `m["key"]`
 * Field access: `obj.field` (maps) + dotted global fallback
@@ -42,22 +43,27 @@ print("sum:", add(xs[0], xs[1]));
 
 * `let name = expr;`
 * `name = expr;` (assign)
+* `name += expr;` (compound assign: `+=`, `-=`, `*=`, `/=`)
 * `xs[i] = expr;` (setindex)
 * `if (cond) { ... } else { ... }`
 * `while (cond) { ... }`
+* `for name in iterable { ... }`
+* `break;` / `continue;`
+* `throw expr;`
+* `try { ... } catch (e) { ... }`
 * `return expr;`
 * `expr;` (expression statement)
 
 ## Wiki Pages
 
-* **Getting Started** → `Getting-Started.md`
-* **Language Syntax** → `Language-Syntax.md`
-* **Types & Values** → `Types-and-Values.md`
-* **Control Flow** → `Control-Flow.md`
-* **Functions & Closures** → `Functions-and-Closures.md`
-* **Collections (list/map)** → `Collections.md`
-* **Strings & strbuf** → `Strings-and-Strbuf.md`
-* **Standard Library** → `Standard-Library.md`
-* **Modules (load/require) & Paths** → `Modules-and-Paths.md`
-* **Errors & Stack Traces** → `Errors-and-Debugging.md`
-* **Implementation Notes (Lexer/Parser/VM)** → `Implementation-Notes.md`
+* [Getting Started](Getting-Started)
+* [Language Syntax](Language-Syntax)
+* [Types & Values](Types-and-Values)
+* [Control Flow](Control-Flow)
+* [Functions & Closures](Functions-and-Closures)
+* [Collections (list/map)](Collections)
+* [Strings & strbuf](Strings-and-Strbuf)
+* [Standard Library](Standard-Library)
+* [Modules (load/require) & Paths](Modules-and-Paths)
+* [Errors & Stack Traces](Errors-and-Debugging)
+* [Implementation Notes (Lexer/Parser/VM)](Implementation-Notes)
