@@ -108,6 +108,59 @@ let vs = values(m); // list of values
 let pairs = items(m); // list of [key, value] lists
 ```
 
+### Map Iteration
+
+Additional helpers for map iteration:
+
+* `map_values(m)` - Get all values as a list
+
+```c
+let m = {"a": 1, "b": 2, "c": 3};
+for v in map_values(m) {
+  print("Value:", v);
+}
+```
+
+## Data Quality-of-Life Functions
+
+### Copy and Deep Copy
+
+* `copy(x)` - Shallow copy of list or map
+* `deepcopy(x)` - Deep copy with cycle detection
+
+```c
+let original = [1, 2, [3, 4]];
+let shallow = copy(original);
+let deep = deepcopy(original);
+
+shallow[2][0] = 99;  // Affects original
+deep[2][1] = 88;     // Does not affect original
+```
+
+### Reverse
+
+* `reverse(list)` - In-place reversal
+* `reversed(list)` - Returns new reversed list
+
+```c
+let list = [1, 2, 3, 4, 5];
+reverse(list);  // list is now [5, 4, 3, 2, 1]
+
+let rev = reversed([1, 2, 3]);  // Returns [3, 2, 1], original unchanged
+```
+
+### Contains
+
+* `contains(container, item)` - Check if item exists
+
+Works with lists, maps (checks keys), and strings:
+
+```c
+print(contains([1, 2, 3], 2));           // true
+print(contains({a: 1, b: 2}, "a"));      // true
+print(contains("hello world", "world")); // true
+```
+
 ### Delete Key
 
 ```c
