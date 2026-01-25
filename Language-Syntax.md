@@ -64,9 +64,34 @@ Double-quoted strings:
 "backslash: \\"
 ```
 
+Raw (backtick) strings:
+
+```c
+`C:\\temp\\file`
+`line1
+line2`
+```
+
+Notes:
+
+* Backtick strings do not process escapes.
+* Backtick strings can span multiple lines.
+* String interpolation is not supported inside backtick strings.
+* A backtick cannot appear inside a backtick string.
+
+String interpolation is supported with `${...}` inside a string:
+
+```c
+let name = "Ada";
+print("Hello ${name}");
+print("sum=${1 + 2}");
+```
+
 Escape handling (in runtime unescape):
 
 * `\n`, `\t`, `\r`, `\"`, `\\`
+* `\e` (ASCII ESC, 27)
+* `\xHH` (single byte from two hex digits)
 * Any unknown escape `\x` becomes literal `x`
 
 ### List Literals
@@ -112,7 +137,7 @@ Keys must be string expressions (can be any expression that evaluates to a strin
 Assignment:
 
 * `=`
-* `+=`, `-=`, `*=`, `/=` (compound assignment)
+* `+=`, `-=`, `*=`, `/=` (compound assignment, works on variables, fields, and index expressions)
 
 Arithmetic:
 
@@ -129,6 +154,10 @@ Comparison:
 Boolean:
 
 * `&& ||`
+
+Nullish coalescing:
+
+* `??` (returns left operand if not `nil`, otherwise right)
 
 Range:
 
@@ -147,7 +176,18 @@ Range:
 8. Equality: `== !=`
 9. AND: `&&`
 10. OR: `||`
-11. Ternary: `cond ? then : else`
+11. Nullish: `a ?? b`
+12. Ternary: `cond ? then : else`
+
+### Optional chaining
+
+Optional chaining accesses a field only if the target is not `nil`:
+
+```c
+user?.name
+```
+
+If the target is `nil`, the result is `nil` (no error). Otherwise, it behaves like normal field access.
 
 ## `switch` Statement
 
@@ -166,6 +206,50 @@ Notes:
 * Cases are compared using the same equality rules as `==` for basic types.
 * Non-fallthrough: only the first matching case runs.
 
+## `defer` Statement
+
+Schedule cleanup work to run when the current block exits:
+
+```c
+defer close(file);
+defer { print("cleanup"); }
+```
+
+Notes:
+
+* Defers run in LIFO order when the block exits.
+* Defers run even if the block exits via `return`, `break`, `continue`, or `throw`.
+
+## `match` Expression
+
+`match` is like `switch`, but returns a value and is used inside expressions.
+
+```c
+let label = match (x) {
+  case 1: "one";
+  case 2: "two";
+  default: "other";
+};
+```
+
+Patterns and guards:
+
+```c
+let label = match (value) {
+  case [a, b]: a + b;
+  case {x, y: z}: x + z;
+  case n if n > 10: "big";
+  case _: "small";
+};
+```
+
+Notes:
+
+* Patterns can bind identifiers; bindings are visible in the guard and case result.
+* Guards (`if expr`) are optional and run only when the pattern matches.
+* The first matching case expression is evaluated and returned.
+* `default` is optional; if omitted and no case matches, the result is `nil`.
+
 ## `try` / `catch` / `finally` Statements
 
 Syntax:
@@ -178,9 +262,88 @@ try {
 } finally {
   // cleanup
 }
+
+// finally can also be a single expression:
+try { work(); } catch (e) { print(e); } finally cleanup();
 ```
 
 Notes:
 
 * `catch` is required; `finally` is optional.
 * `finally` executes after the `try`/`catch` regardless of `return` or `throw`.
+* `finally` can be a block or a single expression statement.
+
+## `export` Statements
+
+Syntax:
+
+```c
+export name = expr;
+export {name, local as exported};
+```
+
+Defines a value in the module's implicit `exports` map. `require()` returns this map.
+
+## `import` Statements
+
+Syntax:
+
+```c
+import "./path/to/module.cs";           // side effects only
+import mod from "./path/to/module.cs";  // bind exports map
+import {foo, bar as baz} from "./path/to/module.cs";
+import mod, {foo} from "./path/to/module.cs";
+```
+
+Notes:
+
+* `import` is syntax sugar over `require()`.
+* Named imports read fields from the module's exports map.
+* If an imported name is missing, the binding is set to `nil`.
+
+## `const` Bindings
+
+Use `const` to create an immutable binding:
+
+```c
+const x = 10;
+```
+
+Notes:
+
+* Reassignment to a `const` binding raises a runtime error.
+* `const` requires an initializer.
+* Destructuring also works with `const`:
+
+```c
+const [a, b] = [1, 2];
+const {name, age} = {"name": "Ada", "age": 36};
+```
+
+## Destructuring `let`
+
+List and map destructuring are supported in `let` declarations.
+
+### List destructuring
+
+```c
+let [a, b, c] = [1, 2];
+// a=1, b=2, c=nil
+```
+
+### Map destructuring
+
+```c
+let {x, y} = {"x": 10, "y": 20};
+// x=10, y=20
+
+let {key: alias} = {"key": "value"};
+// alias="value"
+```
+
+Notes:
+
+* Missing list elements or map keys produce `nil`.
+* `_` can be used to ignore a binding.
+* Destructuring requires an initializer.
+* List destructuring expects a list; map destructuring expects a map (runtime error otherwise).
