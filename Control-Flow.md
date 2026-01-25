@@ -199,6 +199,56 @@ Rules:
 * **Non-fallthrough:** once a case matches, its block runs and the `switch` is finished.
 * `default` (optional) runs if no case matches.
 
+## `defer`
+
+The `defer` statement schedules cleanup code to run when the current block exits.
+
+Syntax:
+
+```c
+defer expr;
+defer { /* block */ }
+```
+
+Rules:
+
+* Defers run in **last-in, first-out** order when leaving the current block.
+* Defers run on normal block exit, and also on `return`, `break`, `continue`, or `throw`.
+* `defer` is usually used for cleanup like closing files or restoring state.
+
+## `match` Expression
+
+Syntax:
+
+```c
+let label = match (x) {
+  case 1: "one";
+  case 2: "two";
+  default: "other";
+};
+```
+
+Pattern syntax:
+
+```c
+let out = match (value) {
+  case [a, b]: a + b;              // list pattern (binds a, b)
+  case {x, y: z}: x + z;           // map pattern (keys x, y; binds y to z)
+  case _ : "anything";            // wildcard
+  case n if n > 10: "big";        // guard (optional)
+  default: "other";
+};
+```
+
+Rules:
+
+* `match` evaluates the input expression once, then tests each `case` pattern in order.
+* Patterns can bind identifiers; bindings are visible in the guard and case result.
+* Guards (`if expr`) are optional and only run if the pattern matches.
+* The first matching case expression is evaluated and returned.
+* `default` (optional) is returned if no case matches.
+* If no case matches and there is no `default`, the result is `nil`.
+
 ## `try` / `catch` / `finally`
 
 Syntax:
@@ -211,12 +261,20 @@ try {
 } finally {
   // cleanup (always runs)
 }
+
+// finally can also be a single expression:
+try {
+  work();
+} catch (e) {
+  print(e);
+} finally cleanup();
 ```
 
 Notes:
 
 * `catch` is required; `finally` is optional.
 * The `finally` block runs on normal completion, `return`, `break`/`continue`, or `throw`.
+* `finally` can be a block or a single expression statement.
 * If `finally` itself returns or throws, it overrides the prior control flow.
 * `break;` inside a `switch` exits the switch (not an enclosing loop).
 
