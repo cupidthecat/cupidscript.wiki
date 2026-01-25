@@ -39,6 +39,53 @@ See `Standard-Library.md` for:
 * `to_str`
 * `to_int`
 
+### String Ergonomics
+
+New string manipulation functions for common operations:
+
+#### Trimming
+
+* `str_trim(s)` - Remove whitespace from both ends
+* `str_ltrim(s)` - Remove leading whitespace
+* `str_rtrim(s)` - Remove trailing whitespace
+
+```c
+let s = "  hello world  ";
+print(str_trim(s));    // "hello world"
+print(str_ltrim(s));   // "hello world  "
+print(str_rtrim(s));   // "  hello world"
+```
+
+#### Case Conversion
+
+* `str_lower(s)` - Convert to lowercase
+* `str_upper(s)` - Convert to uppercase
+
+```c
+print(str_lower("Hello World"));  // "hello world"
+print(str_upper("Hello World"));  // "HELLO WORLD"
+```
+
+#### Substring Checks
+
+* `str_startswith(s, prefix)` - Check if string starts with prefix
+* `str_endswith(s, suffix)` - Check if string ends with suffix
+
+```c
+print(str_startswith("hello.txt", "hello"));  // true
+print(str_endswith("hello.txt", ".txt"));     // true
+print(str_startswith("hello.txt", "world"));  // false
+```
+
+#### String Utilities
+
+* `str_repeat(s, count)` - Repeat string N times
+
+```c
+print(str_repeat("abc", 3));  // "abcabcabc"
+print(str_repeat("x", 5));    // "xxxxx"
+```
+
 ## strbuf (string builder)
 
 Create:
