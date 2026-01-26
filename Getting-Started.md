@@ -1,5 +1,12 @@
 # Getting Started
 
+## Table of Contents
+
+- [Running Scripts](#running-scripts)
+- [Tests](#tests)
+- [Hello World](#hello-world)
+- [Common Patterns](#common-patterns)
+
 This wiki describes the *language behavior* implemented by the current lexer/parser/VM/stdlib.
 
 ## Running Scripts
