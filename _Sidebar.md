@@ -9,6 +9,7 @@
 * [Types & Values](Types-and-Values)
 * [Control Flow](Control-Flow)
 * [Functions & Closures](Functions-and-Closures)
+* [Classes & Inheritance](Classes-and-Inheritance)
 * [Collections (list/map)](Collections)
 * [Strings & strbuf](Strings-and-Strbuf)
 * [Standard Library](Standard-Library)
