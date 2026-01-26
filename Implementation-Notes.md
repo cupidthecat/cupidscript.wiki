@@ -1,5 +1,13 @@
 # Implementation Notes (Lexer / Parser / VM)
 
+## Table of Contents
+
+- [Lexer](#lexer)
+- [Parser](#parser)
+- [VM / Runtime](#vm--runtime)
+- [Safety Controls](#safety-controls)
+- [Garbage Collection](#garbage-collection)
+
 This page is for contributors hacking on the language runtime.
 
 ## Lexer
