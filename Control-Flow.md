@@ -134,10 +134,10 @@ Syntax:
 Creates a lazy range from `start` to `end`:
 
 ```c
-let nums = 0..5;      // [0, 1, 2, 3, 4]
-let incl = 0..=5;     // [0, 1, 2, 3, 4, 5]
-let down = 10..5;     // [10, 9, 8, 7, 6]
-let down_incl = 10..=5; // [10, 9, 8, 7, 6, 5]
+let nums = 0..5;        // range 0..5 (exclusive)
+let incl = 0..=5;       // range 0..=5 (inclusive)
+let down = 10..5;       // descending range
+let down_incl = 10..=5; // descending inclusive range
 
 // Use with for-in loops
 for i in 0..10 {
@@ -200,6 +200,15 @@ Rules:
 * `break;` exits the `switch` (without leaving an outer loop).
 * `default` (optional) can appear anywhere. If no case matches, execution starts at `default` and falls through to the following cases.
 
+Pattern cases (no guards) are supported:
+
+* List destructuring: `case [a, b, ...rest] { ... }`
+* Map destructuring: `case {x, y: yy} { ... }`
+* Type pattern: `case int(x) { ... }`
+
+Type patterns match built-in types (`nil`, `bool`, `int`, `float`, `string`, `list`, `map`, `strbuf`, `range`, `function`, `native`, `promise`).
+If a class or struct name is in scope, `case ClassName(x)` or `case StructName(x)` matches instances and binds `x`.
+
 Example:
 
 ```c
@@ -246,6 +255,7 @@ Pattern syntax:
 let out = match (value) {
   case [a, b]: a + b;              // list pattern (binds a, b)
   case {x, y: z}: x + z;           // map pattern (keys x, y; binds y to z)
+  case int(n): n + 1;              // type pattern (binds n)
   case _ : "anything";            // wildcard
   case n if n > 10: "big";        // guard (optional)
   default: "other";
