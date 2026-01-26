@@ -16,6 +16,8 @@
 * [Async & Await](Async-Await)
 * [Collections (list/map)](Collections)
 * [Strings & strbuf](Strings-and-Strbuf)
+* [Regex](Regex)
+* [Date & Time](Date-Time)
 * [Standard Library](Standard-Library)
 * [Modules (load/require) & Paths](Modules-and-Paths)
 * [Errors & Stack Traces](Errors-and-Debugging)
