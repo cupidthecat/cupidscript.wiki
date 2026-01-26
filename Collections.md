@@ -1,5 +1,12 @@
 # Collections (list / map)
 
+## Table of Contents
+
+- [Lists](#lists)
+- [Maps](#maps)
+- [Destructuring](#destructuring)
+- [Data Quality-of-Life Functions](#data-quality-of-life-functions)
+
 ## Lists
 
 ### Create
