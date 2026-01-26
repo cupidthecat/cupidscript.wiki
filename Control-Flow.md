@@ -196,8 +196,20 @@ Rules:
 
 * `switch` evaluates `expr` once, then compares against each `case` value in order.
 * Supported matching is easiest/most common with `int`, `string`, `bool`, and `nil`.
-* **Non-fallthrough:** once a case matches, its block runs and the `switch` is finished.
-* `default` (optional) runs if no case matches.
+* **Fallthrough:** once a case matches, execution continues into subsequent cases until a `break` is hit or the switch ends.
+* `break;` exits the `switch` (without leaving an outer loop).
+* `default` (optional) can appear anywhere. If no case matches, execution starts at `default` and falls through to the following cases.
+
+Example:
+
+```c
+let out = [];
+switch (x) {
+  case 1 { push(out, "one"); }
+  case 2 { push(out, "two"); break; }
+  default { push(out, "other"); }
+}
+```
 
 ## `defer`
 
