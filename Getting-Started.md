@@ -109,6 +109,14 @@ print(mhas(m, "name"));
 print(keys(m));
 ```
 
+### Subprocess
+
+```c
+let r = subprocess("echo", ["hello"]);
+print("exit:", r.code);
+print("out:", r.out);
+```
+
 ### While loops
 
 ```c
