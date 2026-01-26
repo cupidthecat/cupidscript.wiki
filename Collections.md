@@ -10,6 +10,15 @@ let ys = [];           // empty list literal
 let zs = [1, 2, 3];    // list literal with elements
 ```
 
+### Spread
+
+Use `...` to expand a list literal:
+
+```c
+let a = [1, 2, 3];
+let b = [0, ...a, 4];  // [0, 1, 2, 3, 4]
+```
+
 ### Push / Pop
 
 ```c
@@ -105,6 +114,15 @@ let m3 = {"name": "Frank", "age": 30}; // map literal
 let m4 = {1: "one", true: "yes", nil: "none"};
 ```
 
+### Spread
+
+Use `...` to expand a map literal (later keys override earlier keys):
+
+```c
+let defaults = {theme: "dark", size: 12};
+let config = {...defaults, size: 14};
+```
+
 ### Set / Get
 
 ## Destructuring
@@ -115,6 +133,13 @@ Lists and maps can be destructured in `let` declarations:
 let [a, b] = [1, 2];
 let {x, y} = {"x": 10, "y": 20};
 let {key: alias} = {"key": "value"};
+```
+
+Rest patterns capture remaining elements:
+
+```c
+let [a, b, ...rest] = [1, 2, 3, 4];
+let {x, ...other} = {x: 10, y: 20, z: 30};
 ```
 
 Missing entries produce `nil`. Use `_` to ignore a binding.
