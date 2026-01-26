@@ -1,176 +1,621 @@
-# Strings & strbuf
+# Standard Library
 
-## Strings
+These functions are registered by `cs_register_stdlib(vm)`.
 
-### Literals
+## IO / Introspection
 
-```c
-"hello"
-"line1\nline2"
-```
+### `print(...values)`
 
-Raw (backtick) strings:
+Prints values separated by spaces and ends with newline.
 
-```c
-`C:\\temp\\file`
-`line1
-line2`
-```
+### `typeof(value) -> string`
 
-Notes:
+Returns one of:
+`"nil" "bool" "int" "float" "string" "list" "map" "strbuf" "function" "native"`
 
-* Backtick strings do not process escapes (backslashes are literal).
-* They can span multiple lines.
-* String interpolation is not supported inside backtick strings.
-* A backtick cannot appear inside a backtick string.
+### Type Predicates
 
-Escapes supported:
+Boolean type-checking functions:
 
-* `\n \t \r \" \\`
-* `\e` for ASCII ESC (27)
-* `\xHH` for a single byte using two hex digits
-* Unknown escapes become literal character (e.g. `\q` → `q`)
-
-### Concatenation with `+`
-
-* `int + int` → arithmetic
-* If either side is a string → string concatenation
-
-  * non-string side is rendered as an integer string in the current implementation (best behavior guaranteed for ints; other objects use a generic representation in some contexts)
+* `is_nil(value) -> bool`
+* `is_bool(value) -> bool`
+* `is_int(value) -> bool`
+* `is_float(value) -> bool`
+* `is_string(value) -> bool`
+* `is_list(value) -> bool`
+* `is_map(value) -> bool`
+* `is_function(value) -> bool`
 
 Example:
 
 ```c
-print("x=" + 10);
+if (is_int(x) || is_float(x)) {
+  print("x is a number");
+}
 ```
 
-### String interpolation
+### `getenv(key: string) -> string | nil`
 
-CupidScript supports `${...}` expressions inside double-quoted strings.
+Returns environment variable value or `nil` if missing.
+
+### `assert(cond, message?)`
+
+* If `cond` is falsy → runtime error
+* Optional second argument string overrides error message
+
+## Loading / Modules
+
+### `load(path: string) -> bool`
+
+Runs a file. Returns `true` on success, `nil`/error on failure.
+
+### `require(path: string) -> value`
+
+Runs a file once per resolved path.
+
+* Subsequent calls with the same resolved path return the cached exports without re-running.
+* Returns the module's `exports` map.
+
+### `require_optional(path: string) -> value | nil`
+
+Like `require()`, but returns `nil` if the file doesn't exist instead of throwing an error.
+
+If the file exists, it behaves like `require()` and returns the module exports.
+
+## Error Handling
+
+### `error(msg: string) -> map`
+
+### `error(msg: string, code: string) -> map`
+
+Creates a standardized error object with:
+
+* `msg` - Error message
+* `code` - Optional error code for categorization
+* `stack` - List of stack frame strings
+
+### `is_error(value) -> bool`
+
+Returns `true` if value is an error object (has `msg` and `stack` fields).
+
+Example:
 
 ```c
-let name = "Ada";
-let count = 3;
-print("Hello ${name}, you have ${count} messages.");
+fn validate(x) {
+  if (x < 0) {
+    throw error("Invalid value: must be non-negative", "INVALID_ARG");
+  }
+}
+
+try {
+  validate(-5);
+} catch (e) {
+  if (is_error(e)) {
+    print("Error:", e.msg);
+    print("Code:", e.code);
+  }
+}
 ```
 
-Notes:
+### `format_error(err) -> string`
 
-* Any expression is allowed inside `${...}`.
-* Values are converted to strings using the same representation as `to_str()`.
-* Escapes still work inside the literal parts of the string.
+Formats an error object (as produced by `error()`) into a human-readable string, including stack trace when present.
+
+### `ERR -> map`
+
+Global map of common error codes (strings), intended to be used with `error(msg, code)`.
+
+## Constructors
+
+### `list() -> list`
+
+### `map() -> map`
+
+### `strbuf() -> strbuf`
+
+## Length
+
+### `len(x) -> int`
+
+Works for:
+
+* string: number of bytes
+* list: element count
+* map: entry count
+* strbuf: byte length
+  Else returns 0.
+
+## Iteration
+
+### `range(end)` / `range(start, end)` / `range(start, end, step) -> range`
+
+Returns a lazy range object (iterable) without allocating a list:
+
+* `range(5)` → yields `0, 1, 2, 3, 4`
+* `range(2, 7)` → yields `2, 3, 4, 5, 6`
+* `range(0, 10, 2)` → yields `0, 2, 4, 6, 8`
+* `range(10, 0, -2)` → yields `10, 8, 6, 4, 2`
+
+Default step is `1`. Step cannot be `0`.
+
+Example:
+
+```c
+for i in range(10) {
+  print(i);
+}
+```
+
+## List Ops
+
+### `push(list, value)`
+
+### `pop(list) -> value | nil`
+
+### `extend(list, other_list)`
+
+Appends all elements from `other_list` onto `list` (in-place).
+
+### `index_of(list, value) -> int`
+
+Returns the first index of `value`, or `-1` if not found.
+
+### `sort(list, [cmp], [algo])`
+
+Sorts the list in-place.
+
+* Default sort supports numbers, strings, bools, and nil (matching types only).
+* Optional `cmp(a, b)` should return negative/zero/positive like C's comparator.
+* Optional `algo` selects the algorithm: `"insertion"`, `"quick"`, `"merge"`.
 
 Examples:
 
 ```c
-print("x=${1 + 2}");
-print("bool=${true}");
-print("nil=${nil}");
+sort(xs); // insertion sort (default)
+sort(xs, "quick");
+sort(xs, "merge");
+
+fn desc(a, b) { return b - a; }
+sort(xs, desc, "quick");
 ```
 
-### String helpers (stdlib)
+### `insert(list, index: int, value)`
 
-See `Standard-Library.md` for:
+Inserts `value` at position `index`, shifting existing elements.
 
-* `str_find`
-* `str_replace`
-* `str_split`
-* `substr`
-* `join`
-* `to_str`
-* `to_int`
+### `remove(list, index: int) -> value | nil`
+
+Removes and returns the element at `index`.
+
+### `slice(list, start: int, length: int) -> list`
+
+Returns a new list containing `length` elements starting at `start`.
+
+## Map Ops
+
+### `mget(map, key: value) -> value | nil`
+
+### `mset(map, key: value, value)`
+
+### `mhas(map, key: value) -> bool`
+
+### `mdel(map, key: value)`
+
+Deletes a key from the map.
+
+### `keys(map) -> list[value]`
+
+### `values(map) -> list[value]`
+
+Returns a list of all values in the map.
+
+### `items(map) -> list[list]`
+
+Returns a list of `[key, value]` pairs.
+
+### `map_values(map) -> list[value]`
+
+Alias for `values()`. Returns all values as a list for convenient iteration.
+
+## Data Quality-of-Life
+
+### `copy(x) -> value`
+
+Returns a shallow copy:
+
+* Lists: creates new list with same elements
+* Maps: creates new map with same key-value pairs
+* Other types: returns the value as-is
+
+### `deepcopy(x) -> value`
+
+Returns a deep copy with cycle detection:
+
+* Lists and maps are recursively copied
+* Handles self-referential structures
+* Other types: returns the value as-is
+
+### `reverse(list)`
+
+Reverses a list in-place.
+
+### `reversed(list) -> list`
+
+Returns a new reversed list without modifying the original.
+
+### `contains(container, item) -> bool`
+
+Checks if item exists:
+
+* Lists: checks for element
+* Maps: checks for key
+* Strings: checks for substring
+
+Example:
+
+```c
+let original = [1, [2, 3], 4];
+let shallow = copy(original);
+let deep = deepcopy(original);
+
+shallow[1][0] = 99;  // Modifies original[1][0]
+deep[1][1] = 88;     // Does not affect original
+
+reverse([1, 2, 3]);  // Returns [3, 2, 1], in-place
+let rev = reversed([1, 2, 3]);  // original unchanged
+
+print(contains([1, 2, 3], 2));        // true
+print(contains({"a": 1}, "a"));       // true
+print(contains("hello", "ell"));      // true
+```
+
+## String Ops
+
+### `str_find(s: string, sub: string) -> int`
+
+Returns first index or `-1`.
+
+### `str_replace(s, old, rep) -> string`
+
+Replaces all occurrences of `old` with `rep`.
+
+* If `old` is empty, returns original string.
+
+### `str_split(s, sep) -> list[string]`
+
+Splits on a string separator.
+
+* If `sep` is empty, returns `[s]`.
+
+### `substr(s: string, start: int, length: int) -> string`
+
+Returns substring starting at `start` with `length` characters.
+
+### `join(list, separator: string) -> string`
+
+Joins list elements into a string with the given separator.
 
 ### String Ergonomics
 
-New string manipulation functions for common operations:
+#### `str_trim(s: string) -> string` / `trim(s: string) -> string`
 
-#### Trimming
+Removes leading and trailing whitespace.
 
-* `str_trim(s)` / `trim(s)` - Remove whitespace from both ends
-* `str_ltrim(s)` / `ltrim(s)` - Remove leading whitespace
-* `str_rtrim(s)` / `rtrim(s)` - Remove trailing whitespace
+#### `str_ltrim(s: string) -> string` / `ltrim(s: string) -> string`
 
-```c
-let s = "  hello world  ";
-print(str_trim(s));    // "hello world"
-print(str_ltrim(s));   // "hello world  "
-print(str_rtrim(s));   // "  hello world"
-```
+Removes leading whitespace only.
 
-#### Case Conversion
+#### `str_rtrim(s: string) -> string` / `rtrim(s: string) -> string`
 
-* `str_lower(s)` / `lower(s)` - Convert to lowercase
-* `str_upper(s)` / `upper(s)` - Convert to uppercase
+Removes trailing whitespace only.
 
-```c
-print(str_lower("Hello World"));  // "hello world"
-print(str_upper("Hello World"));  // "HELLO WORLD"
-```
+#### `str_lower(s: string) -> string` / `lower(s: string) -> string`
 
-#### Substring Checks
+Converts string to lowercase (ASCII only).
 
-* `str_startswith(s, prefix)` / `starts_with(s, prefix)` - Check if string starts with prefix
-* `str_endswith(s, suffix)` / `ends_with(s, suffix)` - Check if string ends with suffix
+#### `str_upper(s: string) -> string` / `upper(s: string) -> string`
 
-```c
-print(str_startswith("hello.txt", "hello"));  // true
-print(str_endswith("hello.txt", ".txt"));     // true
-print(str_startswith("hello.txt", "world"));  // false
-```
+Converts string to uppercase (ASCII only).
 
-#### String Utilities
+#### `str_startswith(s: string, prefix: string) -> bool` / `starts_with(s, prefix) -> bool`
 
-* `str_repeat(s, count)` - Repeat string N times
-* `split_lines(s)` - Split into lines on `\n` or `\r\n`
+Returns `true` if string starts with the given prefix.
+
+#### `str_endswith(s: string, suffix: string) -> bool` / `ends_with(s, suffix) -> bool`
+
+Returns `true` if string ends with the given suffix.
+
+#### `str_repeat(s: string, count: int) -> string`
+
+Returns a new string with `s` repeated `count` times.
+
+#### `split_lines(s: string) -> list[string]`
+
+Splits the string on `\n` or `\r\n`. An empty trailing line is preserved.
+
+Example:
 
 ```c
-print(str_repeat("abc", 3));  // "abcabcabc"
-print(str_repeat("x", 5));    // "xxxxx"
+let text = "  Hello World  ";
+print(str_trim(text));           // "Hello World"
+print(str_lower("HELLO"));       // "hello"
+print(str_upper("hello"));       // "HELLO"
+print(str_startswith("test", "te"));  // true
+print(str_endswith("test", "st"));    // true
+print(str_repeat("ab", 3));      // "ababab"
 print(split_lines("a\n b\r\n")); // ["a", " b", ""]
 ```
 
-## strbuf (string builder)
+## Path Ops
 
-Create:
+### `path_join(a: string, b: string) -> string`
+
+Joins with `/` when needed.
+
+### `path_dirname(path: string) -> string`
+
+Returns directory portion:
+
+* no slash → `.`
+* `/x` → `/`
+* `a/b` → `a`
+
+### `path_basename(path: string) -> string`
+
+Returns last path component.
+
+### `path_ext(path: string) -> string`
+
+Returns extension without dot, or `""` if none.
+
+## Filesystem
+
+### `read_file(path: string) -> string | nil`
+
+Reads a file and returns its contents as a string. Returns `nil` if the file can't be read.
+
+### `write_file(path: string, data: string) -> bool`
+
+Writes `data` to `path` (overwrites). Returns `true` on success.
+
+### `exists(path: string) -> bool`
+
+Returns `true` if the path exists.
+
+### `is_dir(path: string) -> bool`
+
+Returns `true` if the path exists and is a directory.
+
+### `is_file(path: string) -> bool`
+
+Returns `true` if the path exists and is a regular file.
+
+### `list_dir(path: string) -> list | nil`
+
+Returns a list of entry names (not full paths). Returns `nil` if the directory can't be opened.
+
+### `mkdir(path: string) -> bool`
+
+Creates a directory. Returns `true` on success (or if it already exists).
+
+### `rm(path: string) -> bool`
+
+Removes a file or an empty directory. Returns `true` on success.
+
+### `rename(from: string, to: string) -> bool`
+
+Renames or moves a file or directory. Returns `true` on success.
+
+### `cwd() -> string`
+
+Returns the VM's current working directory (used for resolving relative paths).
+
+### `chdir(path: string) -> bool`
+
+Sets the VM's current working directory for future relative paths. Returns `true` on success.
+
+## Formatting
+
+### `fmt(format_string, ...args) -> string`
+
+Supported specifiers:
+
+* `%d` expects int
+* `%b` expects bool
+* `%s` expects string
+* `%v` accepts any value (uses a generic repr)
+
+Literal percent: `%%`
+
+Example:
 
 ```c
-let b = strbuf();
+print(fmt("x=%d ok=%b name=%s", 10, true, "frank"));
 ```
 
-Methods are invoked via "field call" syntax:
+## JSON
+
+### `json_parse(text: string) -> value`
+
+Parses JSON into CupidScript values:
+
+* `null` → `nil`
+* `true/false` → `bool`
+* numbers → `int` or `float`
+* strings → `string`
+* arrays → `list`
+* objects → `map`
+
+### `json_stringify(value) -> string`
+
+Serializes a value to JSON. Supports `nil`, `bool`, `int`, `float`, `string`, `list`, `map`.
+
+Example:
 
 ```c
-b.append("hi");
-b.append(123);
-b.append(true);
-b.append(nil);
-
-print(b.str());
-print(b.len());
-b.clear();
+let obj = {"name": "frank", "age": 30, "tags": ["a", "b"]};
+let s = json_stringify(obj);
+let back = json_parse(s);
+print(back.name);
 ```
 
-### Methods
+## Time
 
-#### `append(value)`
+### `now_ms() -> int`
 
-Appends:
+Milliseconds timestamp:
 
-* string contents
-* integer as decimal
-* bool as `true`/`false`
-* nil as `nil`
+* Uses `gettimeofday` on POSIX
+* Uses `clock()` fallback on Windows build
 
-Anything else may fail (runtime error).
+### `sleep(ms: int)`
 
-#### `str()`
+Sleeps that many milliseconds:
 
-Returns current contents as an immutable `string`.
+* POSIX: `nanosleep`
+* Windows: currently errors ("not supported in stdlib")
 
-#### `clear()`
+## Math Functions
 
-Resets buffer to empty.
+### `abs(x) -> int | float`
 
-#### `len()`
+Returns absolute value. Preserves type (int → int, float → float).
 
-Returns current length as `int`.
+### `min(...values) -> number`
+
+Returns minimum of one or more numbers. Accepts int and/or float.
+
+### `max(...values) -> number`
+
+Returns maximum of one or more numbers. Accepts int and/or float.
+
+### `floor(x) -> int`
+
+Rounds down to nearest integer. Accepts int or float, always returns int.
+
+### `ceil(x) -> int`
+
+Rounds up to nearest integer. Accepts int or float, always returns int.
+
+### `round(x) -> int`
+
+Rounds to nearest integer (0.5 rounds away from zero). Returns int.
+
+### `sqrt(x) -> float`
+
+Returns square root. Accepts int or float, always returns float.
+
+### `pow(base, exp) -> float`
+
+Returns `base` raised to `exp` power. Accepts int or float, returns float.
+
+Example:
+
+```c
+let x = sqrt(16);     // 4.0
+let y = pow(2, 8);    // 256.0
+let z = abs(-42);     // 42
+let m = min(3, 7, 2); // 2
+```
+
+## Conversion
+
+### `to_int(value) -> int | nil`
+
+Converts a value to integer:
+
+* `int` → returns as-is
+* `float` → truncates toward zero (3.9 → 3, -3.9 → -3)
+* `bool` → `0` or `1`
+* `string` → parses decimal integer, returns `nil` if invalid
+* Otherwise → `nil`
+
+### `to_str(value) -> string`
+
+Converts any value to its string representation.
+
+## Memory Management
+
+### `gc() -> int`
+
+Manually triggers garbage collection cycle detection. Returns the number of cycles collected.
+
+### `gc_stats() -> map`
+
+Returns GC statistics as a map:
+
+* `tracked` - Number of tracked objects (lists/maps)
+* `collections` - Total collections performed
+* `collected` - Total objects collected
+* `allocations` - Total allocations since VM start
+
+### `gc_config() -> map`
+
+Returns current GC configuration:
+
+* `threshold` - Collection threshold (0 = disabled)
+* `alloc_trigger` - Allocation trigger interval (0 = disabled)
+
+### `gc_config(map) -> bool`
+
+Sets GC configuration from a map with optional fields:
+
+* `threshold` (int)
+* `alloc_trigger` (int)
+
+Returns `true`.
+
+### `gc_config(threshold, alloc_trigger) -> bool`
+
+Sets both values directly. Returns `true`.
+
+Auto-GC Policy:
+
+* GC can run when tracked objects >= `threshold`
+* GC can run every `alloc_trigger` allocations
+* Both policies can be enabled simultaneously
+* Setting either value to `0` disables that policy
+
+See [Implementation Notes](Implementation-Notes#garbage-collection) for details.
+
+## Safety Controls
+
+Scripts can configure their own execution limits:
+
+### `set_timeout(milliseconds)`
+
+Sets maximum execution time in milliseconds. Script aborts if exceeded.
+
+```c
+set_timeout(30000);  // Allow 30 seconds for batch processing
+```
+
+### `set_instruction_limit(count)`
+
+Sets maximum instruction count. Script aborts if exceeded.
+
+```c
+set_instruction_limit(100000000);  // Allow 100M instructions
+```
+
+### `get_timeout() -> int`
+
+Returns current timeout in milliseconds (0 = unlimited).
+
+### `get_instruction_limit() -> int`
+
+Returns current instruction limit (0 = unlimited).
+
+### `get_instruction_count() -> int`
+
+Returns number of instructions executed in current script run.
+
+**Example:**
+
+```c
+// Check if we need more time for heavy processing
+if (get_instruction_count() > get_instruction_limit() / 2) {
+    print("Warning: approaching instruction limit");
+    set_instruction_limit(get_instruction_limit() * 2);
+}
+```
