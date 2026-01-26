@@ -1,5 +1,32 @@
 # Standard Library
 
+## Table of Contents
+
+- [IO / Introspection](#io--introspection)
+- [Loading / Modules](#loading--modules)
+- [Error Handling](#error-handling)
+- [Constructors](#constructors)
+- [Length](#length)
+- [Iteration](#iteration)
+- [List Ops](#list-ops)
+- [Map Ops](#map-ops)
+- [Data Quality-of-Life](#data-quality-of-life)
+- [String Ops](#string-ops)
+- [List Utilities](#list-utilities)
+- [Path Ops](#path-ops)
+- [Date / Time](#date--time)
+- [Filesystem](#filesystem)
+- [Formatting](#formatting)
+- [JSON](#json)
+- [Time](#time)
+- [Promises](#promises)
+- [Math Functions](#math-functions)
+- [Math Constants](#math-constants)
+- [Conversion](#conversion)
+- [Memory Management](#memory-management)
+- [Safety Controls](#safety-controls)
+- [Network I/O](#network-io)
+
 These functions are registered by `cs_register_stdlib(vm)`.
 
 ## IO / Introspection
@@ -720,6 +747,40 @@ Returns square root. Accepts int or float, always returns float.
 
 Returns `base` raised to `exp` power. Accepts int or float, returns float.
 
+### `sin(x) -> float`
+
+Returns sine of `x` (radians). Accepts int or float.
+
+### `cos(x) -> float`
+
+Returns cosine of `x` (radians). Accepts int or float.
+
+### `tan(x) -> float`
+
+Returns tangent of `x` (radians). Accepts int or float.
+
+### `log(x) -> float`
+
+Returns natural logarithm of `x` (base $e$). Accepts int or float.
+
+### `exp(x) -> float`
+
+Returns $e^x$. Accepts int or float.
+
+### `random() -> float`
+
+Returns a pseudo-random float in the range $[0, 1)$.
+
+## Math Constants
+
+### `PI`
+
+The constant $\pi$.
+
+### `E`
+
+The constant $e$.
+
 Example:
 
 ```c
@@ -727,6 +788,12 @@ let x = sqrt(16);     // 4.0
 let y = pow(2, 8);    // 256.0
 let z = abs(-42);     // 42
 let m = min(3, 7, 2); // 2
+let s = sin(PI / 2);  // ~1.0
+let c = cos(0);       // 1.0
+let t = tan(0);       // 0.0
+let l = log(E);       // ~1.0
+let ex = exp(1);      // ~2.71828
+let r = random();     // [0, 1)
 ```
 
 ## Conversion
