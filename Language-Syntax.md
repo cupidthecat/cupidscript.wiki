@@ -126,6 +126,95 @@ Trailing commas are allowed:
 
 Keys must be string expressions (can be any expression that evaluates to a string).
 
+## Functions
+
+Named functions:
+
+```c
+fn add(a, b = 1) {
+  return a + b;
+}
+```
+
+Function literals:
+
+```c
+let inc = fn(x, step = 1) { return x + step; };
+```
+
+Defaults use `=` in the parameter list. Required parameters must come before default parameters. Missing arguments use their default values.
+
+## Arrow Functions
+
+Arrow syntax supports concise single-expression functions:
+
+```c
+let double = fn(x) => x * 2;
+let add = fn(a, b) => a + b;
+```
+
+Block-bodied arrows require explicit `return`:
+
+```c
+let f = fn(x) => { return x + 1; };
+```
+
+## Spread & Rest
+
+Spread (`...`) expands lists and maps:
+
+```c
+let a = [1, 2, 3];
+let b = [0, ...a, 4];
+
+let defaults = {theme: "dark", size: 12};
+let config = {...defaults, size: 14};
+```
+
+Rest parameters collect remaining arguments into a list:
+
+```c
+fn log_all(prefix, ...items) {
+  for item in items { print(prefix, item); }
+}
+```
+
+## Pipe Operator
+
+The pipe operator passes the left value into the right call.
+
+```c
+fn add(a, b) { return a + b; }
+
+let r1 = 10 |> add(5);     // add(10, 5)
+let r2 = 10 |> add(5, _);  // add(5, 10)
+```
+
+If `_` is present, it marks where the left value should go. Otherwise, the left value becomes the first argument.
+
+## Classes
+
+Class declarations define constructors and methods with single inheritance.
+
+```c
+class File {
+  fn new(path) { self.path = path; }
+  fn is_hidden() { return starts_with(self.path, "."); }
+}
+
+class ImageFile : File {
+  fn new(path) { super.new(path); self.is_img = ends_with(path, ".png"); }
+  fn is_image() { return self.is_img; }
+}
+
+let f = File(".secret");
+let img = ImageFile("cat.png");
+```
+
+* `self` refers to the instance inside methods.
+* `super` refers to the parent class inside methods.
+* Instances are created by calling the class as a function.
+
 ## Operators & Punctuation
 
 ### Punctuation
