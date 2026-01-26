@@ -1,5 +1,13 @@
 # Types & Values
 
+## Table of Contents
+
+- [Built-in Types](#built-in-types)
+- [Mutability](#mutability)
+- [Truthiness Rules](#truthiness-rules)
+- [Equality](#equality)
+- [Comparisons](#comparisons)
+
 CupidScript is dynamically typed.
 
 ## Built-in Types
