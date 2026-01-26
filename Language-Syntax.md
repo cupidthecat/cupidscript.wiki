@@ -124,7 +124,7 @@ Trailing commas are allowed:
 {}
 ```
 
-Keys must be string expressions (can be any expression that evaluates to a string).
+Keys are expressions (any value is allowed). For convenience, an identifier before `:` is treated as a string key.
 
 ## Functions
 
@@ -341,6 +341,17 @@ Notes:
 * Cases are compared using the same equality rules as `==` for basic types.
 * Fallthrough: once a case matches, execution continues into subsequent cases until a `break` is hit or the switch ends.
 * `default` can appear anywhere; if no case matches, execution starts at `default` and falls through to later cases.
+
+Pattern cases are supported (no guards):
+
+```c
+switch (value) {
+  case [a, b, ...rest] { print(a, b, rest); }
+  case {x, y: yy} { print(x + yy); }
+  case int(x) { print("int", x); }
+  default { print("other"); }
+}
+```
 
 ## `defer` Statement
 
