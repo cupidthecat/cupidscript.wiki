@@ -1,5 +1,14 @@
 # Async / Await
 
+## Table of Contents
+
+- [Async Functions](#async-functions)
+- [Await Operator](#await-operator)
+- [Notes](#notes)
+- [Promise Helpers](#promise-helpers)
+- [Promise Combinators](#promise-combinators)
+- [Sleep](#sleep)
+
 CupidScript supports `async` functions, promises, and the `await` operator. Async calls return a promise and run on a cooperative, single-threaded scheduler. `await` blocks the current execution until the promise resolves (or throws if it rejects).
 
 ## Async Functions
