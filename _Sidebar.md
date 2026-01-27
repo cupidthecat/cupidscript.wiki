@@ -3,7 +3,6 @@
 **[Home](Home)**
 
 ### All Topics
-
 * [Wiki Home](Home)
 * [Getting Started](Getting-Started)
 * [Language Syntax](Language-Syntax)
