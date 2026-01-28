@@ -261,12 +261,53 @@ sort(xs, desc, "quick");
 
 ### `enumerate(list) -> list`
 
-Returns a list of `[index, value]` pairs.
+Returns a list of `[index, value]` pairs. Use with destructuring for Pythonic iteration:
+
+```cs
+let items = ["a", "b", "c"]
+
+// Pythonic style with destructuring
+for [idx, val] in enumerate(items) {
+    print("${idx}: ${val}")
+    // Output: 0: a, 1: b, 2: c
+}
+
+// Native two-variable syntax (reversed order)
+for val, idx in items {
+    print("${idx}: ${val}")
+    // Output: 0: a, 1: b, 2: c
+}
+
+// Manual destructuring
+let pairs = enumerate(items)
+for pair in pairs {
+    let [idx, val] = pair
+    print("${idx}: ${val}")
+}
+```
+
+**Note**: `enumerate()` returns tuples in `[index, value]` order to match Python conventions.
+
+**Examples:**
 
 ```c
-let xs = ["a", "b"];
-print(enumerate(xs)); // [[0, "a"], [1, "b"]]
+let xs = ["a", "b", "c"];
+print(enumerate(xs)); // [[0, "a"], [1, "b"], [2, "c"]]
+
+// Use with destructuring in comprehensions
+let labeled = [to_str(i) + ": " + v for [i, v] in enumerate(xs)];
+// ["0: a", "1: b", "2: c"]
+
+// Create index-to-value map
+let index_map = {i: v for [i, v] in enumerate(xs)};
+// {0: "a", 1: "b", 2: "c"}
+
+// Filter based on index
+let odd_indices = [v for [i, v] in enumerate(xs) if i % 2 != 0];
+// ["b"]
 ```
+
+**Best Practice:** Always use `enumerate()` when you need both index and value for clarity and compatibility with other languages.
 
 ### `zip(listA, listB) -> list`
 
