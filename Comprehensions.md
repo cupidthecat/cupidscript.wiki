@@ -10,7 +10,7 @@ Comprehensions provide a concise, readable syntax for creating lists and maps by
 > 
 > This is opposite to Python's `enumerate()` and may be counter-intuitive. For the standard **(index, value)** order, use the `enumerate()` function:
 > ```cupidscript
-> // Counter-intuitive order (value, index)
+> // Counter-intuitive native order (value, index)
 > let indexed = {idx: fruit for fruit, idx in ["a", "b"]}
 > // {0: "a", 1: "b"}
 > 
@@ -129,28 +129,37 @@ let items = ["a", "b", "c"]
 let upper = [upper(item) for item in items]
 // ["A", "B", "C"]
 
-// From map (iterate over keys)
+// From map - single variable gets keys
 let map_data = {a: 1, b: 2, c: 3}
 let keys = [k for k in map_data]
+// ["a", "b", "c"]
 
-// From map (key-value pairs - only works in comprehensions!)
+// From map - two variables (ONLY in comprehensions!)
 let pairs = [k + "=" + to_str(v) for k, v in map_data]
+// ["a=1", "b=2", "c=3"]
 ```
+
+**Note:** The two-variable `for k, v in map` syntax is **special to comprehensions** and does not work in regular `for` loops. In regular loops, use `items(map)` instead.
 
 ### List Iteration Order
 
 **⚠️ CRITICAL: Understand the Variable Order**
 
-When using two variables with list iteration, CupidScript uses **(value, index)** order:
+When using two variables with list iteration in **regular for loops**, CupidScript uses **(value, index)** order:
 
 ```cupidscript
 let fruits = ["apple", "banana", "cherry"]
 
-// First variable = VALUE, Second variable = INDEX
+// Regular for loop: VALUE FIRST, INDEX SECOND
 for fruit, idx in fruits {
     print(idx, fruit)  // 0 apple, 1 banana, 2 cherry
 }
+```
 
+**In comprehensions**, you can use the same syntax, but it may be confusing:
+
+```cupidscript
+// Comprehension with native syntax (value, index)
 let indexed = {idx: fruit for fruit, idx in fruits}
 // {0: "apple", 1: "banana", 2: "cherry"}
 ```
@@ -159,7 +168,7 @@ let indexed = {idx: fruit for fruit, idx in fruits}
 
 #### Recommended Solution: Use `enumerate()` with Destructuring
 
-For the familiar **(index, value)** order, use the `enumerate()` built-in function with **destructuring syntax**:
+For the familiar **(index, value)** order in comprehensions, use the `enumerate()` built-in function with **destructuring syntax**:
 
 ```cupidscript
 let fruits = ["apple", "banana", "cherry"]
@@ -168,7 +177,7 @@ let fruits = ["apple", "banana", "cherry"]
 print(enumerate(fruits))
 // [[0, "apple"], [1, "banana"], [2, "cherry"]]
 
-// ✅ Use destructuring in comprehensions for clean syntax
+// ✅ Use destructuring in comprehensions for clean (index, value) syntax
 let indexed = {idx: fruit for [idx, fruit] in enumerate(fruits)}
 // {0: "apple", 1: "banana", 2: "cherry"}
 
@@ -177,7 +186,7 @@ let labeled = [to_str(idx) + ": " + fruit for [idx, fruit] in enumerate(fruits)]
 // ["0: apple", "1: banana", "2: cherry"]
 ```
 
-**Destructuring in comprehensions** allows you to unpack list/tuple elements directly in the `for` clause:
+**Destructuring in comprehensions** allows you to unpack list elements directly in the `for` clause:
 
 ```cupidscript
 // Destructure any list of pairs
@@ -192,27 +201,37 @@ let seconds = [b for [a, b] in pairs] // ["a", "b", "c"]
 
 > **Important Limitation:** Destructuring syntax `for [a, b] in ...` **ONLY works in comprehensions**, not in regular `for` loops.
 
-**In regular for loops**, access pair elements by index:
+**In regular for loops**, you must access pair elements by index or use single-variable iteration:
 
 ```cupidscript
-// In regular for loops, access pair elements by index
+// ❌ Does NOT work in regular loops
+// for [idx, fruit] in enumerate(fruits) { ... }
+
+// ✅ Works - access by index
 for pair in enumerate(fruits) {
     let idx = pair[0]
     let fruit = pair[1]
     print(idx, fruit)  // 0 apple, 1 banana, 2 cherry
 }
+
+// ✅ Works - native two-variable syntax (but value comes first!)
+for fruit, idx in fruits {
+    print(idx, fruit)
+}
 ```
 
 #### When to Use Each Pattern
 
-| Pattern | Use When | Example |
-|---------|----------|----------|
-| `for item in list` | Only need the value | `[upper(w) for w in words]` |
-| `for val, idx in list` | Legacy code or value-first logic | `{idx: val for val, idx in items}` |
-| `for [idx, val] in enumerate(list)` | **RECOMMENDED** - Need index and value in comprehensions | `[to_str(i) + ": " + v for [i, v] in enumerate(items)]` |
-| `for pair in enumerate(list)` | Need index and value in regular loops | `pair[0]` for index, `pair[1]` for value |
+| Pattern | Use When | Works In | Example |
+|---------|----------|----------|----------|
+| `for item in list` | Only need the value | Loops & comprehensions | `[upper(w) for w in words]` |
+| `for val, idx in list` | Native two-variable iteration | Loops & comprehensions | `for fruit, i in fruits { print(i, fruit) }` |
+| `for [idx, val] in enumerate(list)` | **RECOMMENDED** - Standard (index, value) order | **Comprehensions ONLY** | `[to_str(i) + ": " + v for [i, v] in enumerate(items)]` |
+| `for pair in enumerate(list)` | Need index and value in loops | Loops only | `let i = pair[0], v = pair[1]` |
 
-**Best Practice:** Always use `enumerate()` with destructuring when you need both index and value in comprehensions for maximum clarity and compatibility with other languages.
+**Best Practice:** 
+- In **comprehensions**: Always use `enumerate()` with destructuring `for [idx, val] in enumerate(list)` when you need both index and value for maximum clarity and compatibility with other languages.
+- In **regular loops**: Use `for pair in enumerate(list)` and access `pair[0]` for index and `pair[1]` for value, OR use native `for val, idx in list` if you remember value comes first.
 
 ## Map Comprehensions
 
@@ -221,9 +240,11 @@ for pair in enumerate(fruits) {
 ```cupidscript
 // General form:
 // {key_expr: value_expr for var in iterable}
-// {key_expr: value_expr for key_var, val_var in iterable}  // For maps
+// {key_expr: value_expr for key_var, val_var in map}  // For maps only
 
 let numbers = {a: 1, b: 2, c: 3}
+
+// Two-variable iteration over maps (ONLY in comprehensions!)
 let doubled = {k: v * 2 for k, v in numbers}
 // {a: 2, b: 4, c: 6}
 
@@ -231,6 +252,8 @@ let doubled = {k: v * 2 for k, v in numbers}
 let high_values = {k: v for k, v in numbers if v > 1}
 // {b: 2, c: 3}
 ```
+
+**IMPORTANT:** The `for k, v in map` syntax **ONLY works in comprehensions**, NOT in regular `for` loops. Use `items(map)` for key-value iteration in regular loops.
 
 ### Transforming Maps
 
@@ -378,10 +401,15 @@ let reversed = {v: k for [k, v] in pairs_list}
    // ❌ Does NOT work in regular loops
    for [a, b] in pairs { ... }  // Parse error!
 
-   // ✅ Use index access in regular loops instead
+   // ✅ Use index access OR native two-variable syntax in regular loops
    for pair in pairs {
        let a = pair[0]
        let b = pair[1]
+   }
+   
+   // OR (if iterating a list with two variables - remember VALUE, INDEX order!)
+   for val, idx in some_list {
+       // val is the element, idx is the index
    }
    ```
 
@@ -725,8 +753,7 @@ let map_ex = {n: "big" if n > 5 else "small" for n in range(10)}
 
 ### Syntax Differences
 
-**Key difference:** Comprehensions support `for k, v in map` syntax, but regular loops do NOT.
-
+**Key differences between comprehensions and regular loops:**
 ```cupidscript
 // ✅ WORKS in comprehensions
 let doubled = {k: v * 2 for k, v in data}
@@ -762,12 +789,14 @@ let squares = [x * x for x in range(10)]
 - ✅ Simple filtering
 - ✅ Creating new collections
 - ✅ Functional programming style
+- ✅ Working with maps (two-variable iteration)
 
 **When to use loops:**
 - ❌ Complex logic
 - ❌ Multiple statements per iteration
 - ❌ Early exit conditions (break/continue)
 - ❌ Side effects (printing, modifying external state)
+- ❌ When you need `for [a, b] in ...` destructuring (use comprehensions instead)
 
 ## Best Practices
 
