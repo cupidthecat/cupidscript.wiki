@@ -96,3 +96,6 @@ print("sum:", add(xs[0], xs[1]));
 * [Tests](Tests)
 * [Data Formats](Data-Formats)
 * [Implementation Notes (Lexer/Parser/VM)](Implementation-Notes)
+
+
+The [full reference](Reference) contains the detailed material moved out of the source README.
