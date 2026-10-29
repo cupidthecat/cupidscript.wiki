@@ -129,6 +129,8 @@ Benefits of error objects:
 * Error codes for categorization (`code` is always present)
 * Easy to check with `is_error()`
 
+`catch` handles explicit `throw` values and rejected promises. Runtime errors such as division by zero still abort execution, but `finally` runs before the error reaches the host. A return or throw from cleanup replaces the earlier result; a new runtime error replaces the earlier diagnostic. Host instruction, timeout, and interrupt limits also apply to cleanup.
+
 `finally` can be a block or a single expression statement:
 
 ```c
