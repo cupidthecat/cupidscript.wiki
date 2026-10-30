@@ -652,7 +652,7 @@ See `examples/safety_config.cs` and `examples/safety_test.cs` for demonstrations
 
 ## C API for List and Map Manipulation
 
-The C API provides retained values for lists, maps, and tuples. See the [embedding guide](../wiki/Embedding-API.md) for ownership rules and a complete host example.
+The C API provides retained values for lists, maps, and tuples. See the [embedding guide](Embedding-API) for ownership rules and a complete host example.
 
 ### List Operations
 
@@ -1009,7 +1009,7 @@ On the C side you typically:
 ## License
 
 - **GPLv3.** This repository is licensed under the GNU General Public License version 3.
-  See [`LICENSE`](../LICENSE) or visit [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html) for details.
+  See [`LICENSE`](https://github.com/cupidthecat/cupidscript/blob/main/LICENSE) or visit [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html) for details.
 
 ---
 

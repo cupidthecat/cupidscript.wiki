@@ -812,6 +812,6 @@ Common errors:
 
 ## See Also
 
-- [Standard Library](Standard-Library.md) - Complete function reference
-- [Strings and Strbuf](Strings-and-Strbuf.md) - String manipulation
-- [Collections](Collections.md) - Working with lists and maps
+- [Standard Library](Standard-Library) - Complete function reference
+- [Strings and Strbuf](Strings-and-Strbuf) - String manipulation
+- [Collections](Collections) - Working with lists and maps

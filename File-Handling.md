@@ -223,6 +223,6 @@ let cs_files = list_files_recursive("src", ".cs");
 
 ## See Also
 
-- [Standard Library](Standard-Library.md) - Complete function reference
-- [Data Formats](Data-Formats.md) - JSON, YAML, CSV, XML handling
-- [Strings and Strbuf](Strings-and-Strbuf.md) - String processing
+- [Standard Library](Standard-Library) - Complete function reference
+- [Data Formats](Data-Formats) - JSON, YAML, CSV, XML handling
+- [Strings and Strbuf](Strings-and-Strbuf) - String processing

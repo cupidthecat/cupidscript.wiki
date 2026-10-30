@@ -142,7 +142,7 @@ Trailing commas are allowed:
 [x for x in items if x > 0]
 ```
 
-See [Comprehensions](COMPREHENSIONS) for details.
+See [Comprehensions](Comprehensions) for details.
 
 ### Map Literals
 
@@ -166,7 +166,7 @@ Trailing commas are allowed:
 {i: i * i for i in range(5)}
 ```
 
-See [Comprehensions](COMPREHENSIONS) for details.
+See [Comprehensions](Comprehensions) for details.
 
 Keys are expressions (any value is allowed). For convenience, an identifier before `:` is treated as a string key.
 

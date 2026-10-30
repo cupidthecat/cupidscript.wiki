@@ -302,7 +302,7 @@ The event loop enhances async/await but doesn't replace it:
 - **`async fn` and `await`**: Always work, with or without event loop
 - **Event loop**: Enables true concurrency for async operations
 
-See [Async-Await](Async-Await.md) for more details on async functions.
+See [Async-Await](Async-Await) for more details on async functions.
 
 ## Troubleshooting
 
@@ -339,6 +339,6 @@ Make sure to call `event_loop_stop()` before the program ends. The event loop th
 
 ## See Also
 
-- [Async-Await](Async-Await.md) - Asynchronous function execution
-- [Functions-and-Closures](Functions-and-Closures.md) - Function basics
-- [Standard-Library](Standard-Library.md) - Promise utilities (`await_all`, `await_any`, etc.)
+- [Async-Await](Async-Await) - Asynchronous function execution
+- [Functions-and-Closures](Functions-and-Closures) - Function basics
+- [Standard-Library](Standard-Library) - Promise utilities (`await_all`, `await_any`, etc.)

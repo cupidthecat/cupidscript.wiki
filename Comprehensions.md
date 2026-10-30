@@ -504,7 +504,7 @@ let reversed = {v: k for [k, v] in pairs_list}
 
 ### Examples
 
-See [comprehensions_destructuring.cs](../examples/comprehensions_destructuring.cs) for comprehensive examples.
+See [comprehensions_destructuring.cs](https://github.com/cupidthecat/cupidscript/blob/main/examples/comprehensions_destructuring.cs) for comprehensive examples.
 
 ## Multiple Iterators
 
@@ -720,7 +720,7 @@ let all_scores = [score for person in data for score in person["scores"]]
 
 ### Examples
 
-See [comprehensions_multi_iterator.cs](../examples/comprehensions_multi_iterator.cs) for comprehensive examples including:
+See [comprehensions_multi_iterator.cs](https://github.com/cupidthecat/cupidscript/blob/main/examples/comprehensions_multi_iterator.cs) for comprehensive examples including:
 - Flattening techniques
 - Cartesian products
 - Mathematical operations
@@ -990,19 +990,19 @@ for x in filtered {
 
 ## Examples
 
-See the [examples directory](../examples/):
-- [comprehensions.cs](../examples/comprehensions.cs) - Basic comprehension patterns
-- [comprehensions_advanced.cs](../examples/comprehensions_advanced.cs) - Advanced techniques and real-world examples
-- [comprehensions_conditional_expr.cs](../examples/comprehensions_conditional_expr.cs) - Python-style if-else conditional expressions
-- [comprehensions_multi_iterator.cs](../examples/comprehensions_multi_iterator.cs) - Multiple iterator patterns and use cases
-- [comprehensions_complex_keys.cs](../examples/comprehensions_complex_keys.cs) - Complex key expressions in map comprehensions
-- [comprehensions_destructuring.cs](../examples/comprehensions_destructuring.cs) - List destructuring patterns with enumerate()
-- [sets_demo.cs](../examples/sets_demo.cs) - Set literals, comprehensions, and operations
-- [sets_advanced.cs](../examples/sets_advanced.cs) - Real-world set use cases
+See the [examples directory](https://github.com/cupidthecat/cupidscript/blob/main/examples/):
+- [comprehensions.cs](https://github.com/cupidthecat/cupidscript/blob/main/examples/comprehensions.cs) - Basic comprehension patterns
+- [comprehensions_advanced.cs](https://github.com/cupidthecat/cupidscript/blob/main/examples/comprehensions_advanced.cs) - Advanced techniques and real-world examples
+- [comprehensions_conditional_expr.cs](https://github.com/cupidthecat/cupidscript/blob/main/examples/comprehensions_conditional_expr.cs) - Python-style if-else conditional expressions
+- [comprehensions_multi_iterator.cs](https://github.com/cupidthecat/cupidscript/blob/main/examples/comprehensions_multi_iterator.cs) - Multiple iterator patterns and use cases
+- [comprehensions_complex_keys.cs](https://github.com/cupidthecat/cupidscript/blob/main/examples/comprehensions_complex_keys.cs) - Complex key expressions in map comprehensions
+- [comprehensions_destructuring.cs](https://github.com/cupidthecat/cupidscript/blob/main/examples/comprehensions_destructuring.cs) - List destructuring patterns with enumerate()
+- [sets_demo.cs](https://github.com/cupidthecat/cupidscript/blob/main/examples/sets_demo.cs) - Set literals, comprehensions, and operations
+- [sets_advanced.cs](https://github.com/cupidthecat/cupidscript/blob/main/examples/sets_advanced.cs) - Real-world set use cases
 
 ## See Also
 
-- [Collections](Collections.md) - Lists, maps, and sets
-- [Control Flow](Control-Flow.md) - For loops and iteration
-- [Functions and Closures](Functions-and-Closures.md) - Functional programming
-- [Language Syntax](Language-Syntax.md) - General syntax reference
+- [Collections](Collections) - Lists, maps, and sets
+- [Control Flow](Control-Flow) - For loops and iteration
+- [Functions and Closures](Functions-and-Closures) - Functional programming
+- [Language Syntax](Language-Syntax) - General syntax reference

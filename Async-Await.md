@@ -87,7 +87,7 @@ Use the event loop when you want:
 
 Without the event loop, async/await still works but operations execute sequentially when awaited.
 
-For detailed documentation, see [Event-Loop](Event-Loop.md).
+For detailed documentation, see [Event-Loop](Event-Loop).
 
 ## Promise Helpers
 

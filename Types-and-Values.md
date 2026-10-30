@@ -87,7 +87,7 @@ Unique collection of values (internally a hash set).
 * Iterable with `for x in set { ... }`
 * Order is not guaranteed
 
-See [Collections - Sets](Collections.md#sets) for complete documentation.
+See [Collections - Sets](Collections#sets) for complete documentation.
 
 ### `strbuf`
 

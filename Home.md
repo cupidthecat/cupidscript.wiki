@@ -82,7 +82,7 @@ print("sum:", add(xs[0], xs[1]));
 * [Enums](Enums)
 * [Tuples](TUPLES)
 * [Generators](Generators)
-* [Comprehensions](COMPREHENSIONS)
+* [Comprehensions](Comprehensions)
 * [Async & Await](Async-Await)
 * [Background Event Loop (Linux)](Event-Loop)
 * [Collections (list/map/set)](Collections)

@@ -956,7 +956,7 @@ Sets the VM's current working directory for future relative paths. Returns `true
 
 ## Advanced File Operations (Linux only)
 
-> **Note:** These features are available on Linux only. See [File-Handling](File-Handling.md) for detailed documentation and examples.
+> **Note:** These features are available on Linux only. See [File-Handling](File-Handling) for detailed documentation and examples.
 
 ### Glob Patterns
 
@@ -1100,7 +1100,7 @@ tar_extract("backup.tar", "restored");
 tar_create("backup.tar.gz", files, "gzip");
 ```
 
-For comprehensive documentation, examples, and best practices, see [File-Handling](File-Handling.md).
+For comprehensive documentation, examples, and best practices, see [File-Handling](File-Handling).
 
 ## Formatting
 
@@ -1155,11 +1155,11 @@ let back = json_parse(s);
 print(back.name);
 ```
 
-See also: [JSON Unicode and Surrogate Example](../examples/json_unicode_example.cs)
+See also: [JSON Unicode and Surrogate Example](https://github.com/cupidthecat/cupidscript/blob/main/examples/json_unicode_example.cs)
 
 ## Data Format Functions
 
-CupidScript supports CSV, YAML, and XML data formats. See [Data-Formats](Data-Formats.md) for detailed usage and examples.
+CupidScript supports CSV, YAML, and XML data formats. See [Data-Formats](Data-Formats) for detailed usage and examples.
 
 ### CSV Functions
 

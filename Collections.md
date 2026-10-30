@@ -224,7 +224,7 @@ let coords = [(x, y) for x in range(3) for y in range(3)]
 // [(0,0), (0,1), (0,2), (1,0), ...]
 ```
 
-**See [Comprehensions](COMPREHENSIONS.md) for complete documentation.**
+**See [Comprehensions](Comprehensions) for complete documentation.**
 
 ## Destructuring
 
