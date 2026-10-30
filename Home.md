@@ -99,3 +99,5 @@ print("sum:", add(xs[0], xs[1]));
 
 
 The [full reference](Reference) contains the detailed material moved out of the source README.
+
+- [HTTP and TLS](HTTP-and-TLS): framing, peer verification, build modes, and limits.
